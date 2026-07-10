@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "cutecalc",
+	"version": "${version}",
+	"name": "CuteCalc",
+	"description": "Use chat to run simple math expressions",
+	"authors": [
+		"Backslashashley"
+	],
+	"contact": {
+		"homepage": "",
+		"sources": ""
+	},
+	"license": "",
+	"icon": "assets/cutecalc/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"init": [
+      "backslashashley.cutecalc.CuteCalc"
+		]
+	},
+	"mixins": [
+    "cutecalc.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.14.21",
+		"minecraft": "1.12.2",
+		"osl-entrypoints": ">=0.4.0"
+	}
+}

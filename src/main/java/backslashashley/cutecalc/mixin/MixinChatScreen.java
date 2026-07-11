@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ChatScreen.class)
 public class MixinChatScreen extends Screen {
 	@Shadow protected TextFieldWidget chatField;
-	@Inject(at = @At("HEAD"), method = "keyPressed")
 
+	@Inject(at = @At("HEAD"), method = "keyPressed", cancellable = true)
 	protected void keyTyped(char typedChar, int keyCode, CallbackInfo info) {
 		if (keyCode == 15) {
 			String str = chatField.getText();
@@ -34,7 +34,9 @@ public class MixinChatScreen extends Screen {
 				if (!isNumeric(str)) {return;}
 				chatField.setText(StackCalculators.calculateDouble(str));
 			} else {
-				EventHandler.runExpression(this.chatField);
+				if(EventHandler.runExpression(this.chatField)) {
+					info.cancel();
+				}
 			}
 		}
 	}
